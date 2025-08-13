@@ -1,4 +1,7 @@
+use std::collections::HashMap;
 fn main() {
+   let mut mode_hash: HashMap<i64, i64> = HashMap::new();
+
    let mut vec: Vec<Vec<i64>> = vec![
     vec![3, 1, 4, 1, 5],
     vec![10, 2, 8, 4],
@@ -14,6 +17,8 @@ fn main() {
    for v in &mut vec {
     get_median(v);
    }
+
+   mode(vec![1,1,4,42,2,131,11,1,1,2], &mut mode_hash);
 }
 
 fn get_median(v: &mut Vec<i64>) {
@@ -63,3 +68,12 @@ fn get_median(v: &mut Vec<i64>) {
     };
 
 }
+
+fn mode(v: Vec<i64>, h: &mut HashMap<i64, i64>) {
+    for n in v {
+        let ocurrence: &mut i64 = h.entry(n).or_insert(0);
+        *ocurrence += 1; 
+    }
+
+    println!("The HashMap: {:?}", h);
+} 
